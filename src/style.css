@@ -1,0 +1,100 @@
+/* Styleguide: TUI Design System (design-system/design-system.css) */
+@import url("../design-system/design-system.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: var(--tui-bg);
+}
+
+#container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* TUI green crosshairs (center of viewport) */
+#crosshairs {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+#crosshairs::before,
+#crosshairs::after {
+  content: "";
+  position: absolute;
+  background: var(--tui-ok);
+}
+#crosshairs::before {
+  width: 1px;
+  height: 10px;
+}
+#crosshairs::after {
+  width: 10px;
+  height: 1px;
+}
+
+/* Info overlay: TUI panel style */
+#info {
+  position: fixed;
+  top: var(--tui-pad-2);
+  left: var(--tui-pad-2);
+  padding: var(--tui-pad-2) var(--tui-pad-3);
+  background: var(--tui-controls-area-bg, rgba(0, 0, 0, 0.3));
+  color: var(--tui-fg);
+  font-family: var(--tui-font);
+  font-size: var(--tui-font-size);
+  border: 2px solid var(--tui-line-strong);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--tui-gap);
+}
+
+#connection-status {
+  margin-left: var(--tui-gap-sm);
+  color: var(--tui-muted);
+}
+
+#connection-status.connected {
+  color: var(--tui-ok);
+}
+
+#connection-status.disconnected {
+  color: var(--tui-danger);
+}
+
+#info button {
+  margin-left: var(--tui-gap);
+  /* TUI button styles inherited from design-system when body.tui */
+}
+
+/* Dev panel: top-right, same TUI style as #info */
+#dev-panel {
+  position: fixed;
+  top: var(--tui-pad-2);
+  right: var(--tui-pad-2);
+  padding: var(--tui-pad-2) var(--tui-pad-3);
+  background: var(--tui-controls-area-bg, rgba(0, 0, 0, 0.3));
+  color: var(--tui-fg);
+  font-family: var(--tui-font);
+  font-size: var(--tui-font-size);
+  border: 2px solid var(--tui-line-strong);
+  z-index: 10;
+}

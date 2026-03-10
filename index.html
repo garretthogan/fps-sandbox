@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>FPS Sandbox</title>
+  </head>
+  <body class="tui">
+    <div id="crosshairs" aria-hidden="true"></div>
+    <div id="info">
+      WASD move · Space jump · Click to lock pointer
+      <span id="connection-status"></span>
+      <button type="button" id="reconnect-ws">Reconnect</button>
+    </div>
+    <div id="dev-panel">
+      <button type="button" id="spawn-npc">Spawn NPC</button>
+    </div>
+    <div id="container"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
