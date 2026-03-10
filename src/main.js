@@ -517,7 +517,8 @@ function spawnPlayerOnFloor() {
 
 // Load level then start loop
 const loader = new GLTFLoader();
-loader.load('/collision-world.glb', (gltf) => {
+const baseUrl = import.meta.env.BASE_URL;
+loader.load(baseUrl + 'collision-world.glb', (gltf) => {
   scene.add(gltf.scene);
   worldOctree.fromGraphNode(gltf.scene);
   gltf.scene.traverse((child) => {
@@ -572,12 +573,12 @@ function processMaskScene(scene) {
 
 const maskLoader = new GLTFLoader();
 
-fetch('/masks/manifest.json')
+fetch(baseUrl + 'masks/manifest.json')
   .then((r) => (r.ok ? r.json() : null))
   .catch(() => null)
   .then((list) => {
     const paths = Array.isArray(list) && list.length > 0
-      ? list.map((name) => '/masks/' + String(name).replace(/^\/masks\//, ''))
+      ? list.map((name) => baseUrl + 'masks/' + String(name).replace(/^\/masks\//, '').replace(/^masks\//, ''))
       : [];
     return Promise.allSettled(
       paths.map((path) =>
@@ -599,7 +600,7 @@ fetch('/masks/manifest.json')
     results.forEach((r, i) => {
       if (r.status === 'rejected') console.warn('Mask failed:', paths[i], r.reason);
     });
-    if (maskTemplates.length === 0) console.warn('No masks loaded from /masks/');
+    if (maskTemplates.length === 0) console.warn('No masks loaded from', baseUrl + 'masks/');
     else console.log('Loaded', maskTemplates.length, 'of', paths.length, 'mask(s) from /masks/');
     remotePlayers.forEach((entry, id) => attachMaskToHead(entry.headMesh, id));
   });
